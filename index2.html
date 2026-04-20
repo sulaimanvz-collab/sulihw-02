@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>waha4000</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial;
+        background: #0a0a0a;
+        color: #e5e5e5;
+      }
+
+      .header {
+        background: linear-gradient(90deg, #111, #300000);
+        padding: 20px;
+        text-align: center;
+        font-size: 28px;
+        letter-spacing: 2px;
+      }
+
+      .layout {
+        display: flex;
+      }
+
+      .sidebar {
+        width: 220px;
+        background: #111;
+        padding: 20px;
+        border-right: 1px solid #333;
+      }
+
+      .sidebar h3 {
+        margin-bottom: 15px;
+        color: #ff3c3c;
+      }
+
+      .sidebar a {
+        display: block;
+        color: #ccc;
+        text-decoration: none;
+        margin-bottom: 10px;
+        transition: 0.3s;
+      }
+
+      .sidebar a:hover {
+        color: #ff3c3c;
+        transform: translateX(5px);
+      }
+
+      .content {
+        flex: 1;
+        padding: 25px;
+      }
+
+      .card {
+        background: #111;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        box-shadow: 0 0 15px rgba(255, 0, 0, 0.2);
+      }
+
+      .card img {
+        width: 100%;
+        max-width: 500px;
+        border-radius: 10px;
+        margin-top: 10px;
+      }
+
+      .footer {
+        background: #111;
+        text-align: center;
+        padding: 15px;
+        border-top: 1px solid #333;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <script type="text/babel">
+      const Header = () => {
+        return <div className="header">WARHAMMER 40,000</div>;
+      };
+
+      const Sidebar = () => {
+        return (
+          <div className="sidebar">
+            <h3>Фракции</h3>
+            <a href="#">Империум Человечества</a>
+            <a href="#">Хаос</a>
+            <a href="#">Орки</a>
+            <a href="#">Эльдары</a>
+            <a href="#">Некроны</a>
+          </div>
+        );
+      };
+
+      const Content = () => {
+        return (
+          <div className="content">
+            <div className="card">
+              <h2>Империум Человечества</h2>
+              <p>
+                Огромная галактическая империя, управляемая Императором. Вечная
+                война, фанатизм и технологии на грани понимания.
+              </p>
+              <img src="https://lh4.googleusercontent.com/proxy/E0j9KY2j4SKHcJtJ6NHX2-oplJY_6BIHW4HuMxQQbm9lE_nSJSV97hxRw78XfB0lB2ODFgUMZLUgsu1-qR26VZtI6t41r_WFkxUpDTWnCNvNYCgBJYJjOaXgvBoaskcQ29UX1yGR14Nb0kqj3UDXzOE" />
+            </div>
+
+            <div className="card">
+              <h2>Силы Хаоса</h2>
+              <p>
+                Демоны и предатели, служащие тёмным богам Варпа. Их цель —
+                разрушение и искажение реальности.
+              </p>
+              <img src="https://media.sponsr.ru/project/4762/post/67478/image/161222/imagesprojects76247626ymban378hhj9jj4.webp?1726585519485" />
+            </div>
+
+            <div className="card">
+              <h2>Орки</h2>
+              <p>
+                Зелёные варвары, живущие ради войны. Чем больше дерутся — тем
+                сильнее становятся.
+              </p>
+              <img src="https://cs14.pikabu.ru/post_img/big/2021/05/03/5/162002200015527434.png" />
+            </div>
+          </div>
+        );
+      };
+
+      class Footer extends React.Component {
+        render() {
+          return <div className="footer">© 2026 Warhammer Fan Page</div>;
+        }
+      }
+
+      const App = () => {
+        return (
+          <div>
+            <Header />
+            <div className="layout">
+              <Sidebar />
+              <Content />
+            </div>
+            <Footer />
+          </div>
+        );
+      };
+
+      const root = ReactDOM.createRoot(document.getElementById("app"));
+      root.render(<App />);
+    </script>
+  </body>
+</html>

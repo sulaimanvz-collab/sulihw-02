@@ -1,89 +1,86 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <title>React Movies</title>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
 
-  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
-  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
 
-  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 
-  <style>
-    body {
-      font-family: Arial;
-      background: #020232;
-      color: white;
-      display: flex;
-      justify-content: center;
-    }
+    <style>
+      body {
+        font-family: Arial;
+        background: #020232;
+        color: white;
+        display: flex;
+        justify-content: center;
+      }
 
-    .container {
-      display: flex;
-      gap: 20px;
-      margin-top: 50px;
-    }
+      .container {
+        display: flex;
+        gap: 20px;
+        margin-top: 50px;
+      }
 
-    .card {
-      background: #131212;
-      padding: 15px;
-      border-radius: 10px;
-      width: 200px;
-      text-align: center;
-      box-shadow: 0 0 10px rgba(0,0,0,0.5);
-    }
+      .card {
+        background: #131212;
+        padding: 15px;
+        border-radius: 10px;
+        width: 200px;
+        text-align: center;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+      }
 
-    img {
-      width: 100%;
-      border-radius: 10px;
-    }
-  </style>
-</head>
+      img {
+        width: 100%;
+        border-radius: 10px;
+      }
+    </style>
+  </head>
 
-<body>
+  <body>
+    <div id="app"></div>
 
-<div id="app"></div>
+    <script type="text/babel">
+      const MovieCard = ({ title, year, image }) => {
+        return (
+          <div className="card">
+            <img src={image} alt={title} />
+            <h2>{title}</h2>
+            <p>{year}</p>
+          </div>
+        );
+      };
 
-<script type="text/babel">
+      const App = () => {
+        return (
+          <div className="container">
+            <MovieCard
+              title="Мстители: Финал"
+              year="2019"
+              image="https://oc.kg/media/images/9/0/90fcbb9d0f06496c73c03320e229d5b3/image.png"
+            />
 
-  const MovieCard = ({title, year, image}) => {
-    return (
-      <div className="card">
-        <img src={image} alt={title}/>
-        <h2>{title}</h2>
-        <p>{year}</p>
-      </div>
-    );
-  };
+            <MovieCard
+              title="Тихоокеанский рубеж"
+              year="2013"
+              image="https://oc.kg/media/thumbnails/9/c/9c7f8440b9bf38c046a7eb350b463b65_200x293.jpg"
+            />
 
-  const App = () => {
-    return (
-      <div className="container">
-        <MovieCard 
-          title="Мстители: Финал" 
-          year="2019" 
-          image="https://oc.kg/media/images/9/0/90fcbb9d0f06496c73c03320e229d5b3/image.png"
-        />
+            <MovieCard
+              title="Человек-паук: Нет пути домой"
+              year="2021"
+              image="https://oc.kg/media/thumbnails/a/3/a3980182f1c244adaa3010df68764f6d_200x307.jpg"
+            />
+          </div>
+        );
+      };
 
-        <MovieCard 
-          title="Тихоокеанский рубеж" 
-          year="2013" 
-          image="https://oc.kg/media/thumbnails/9/c/9c7f8440b9bf38c046a7eb350b463b65_200x293.jpg"
-        />
-
-        <MovieCard 
-          title="Человек-паук: Нет пути домой" 
-          year="2021" 
-          image="https://oc.kg/media/thumbnails/a/3/a3980182f1c244adaa3010df68764f6d_200x307.jpg"
-        />
-      </div>
-    );
-  };
-
-  const root = ReactDOM.createRoot(document.getElementById('app'));
-  root.render(<App />);
-
-</script>
-
-</body>
+      const root = ReactDOM.createRoot(document.getElementById("app"));
+      root.render(<App />);
+    </script>
+  </body>
 </html>
